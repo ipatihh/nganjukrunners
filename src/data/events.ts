@@ -51,6 +51,21 @@ export const events: EventItem[] = [
     byNganjukRunners: true,
   },
   {
+    id: "hkn-2026",
+    title: "HKN COLOUR RUN FEST NGANJUK 2026",
+    year: "2026",
+    location: "Alun-Alun Nganjuk",
+    description: "Lari 5KM, Minggu 29 November 2026, diselenggarakan Dinas Kesehatan Nganjuk. Race management oleh Nganjuk Runners.",
+    status: "closed",
+    statusText: "Past Event",
+    link: "https://kembar.in/events/hkn2026",
+    poster: "https://lh3.googleusercontent.com/d/1Bk20F_ti9aaQnV6JdCuIVYH6OSD1-rE4",
+    startDate: "2026-11-29", // jam start belum dipastikan
+    venue: "Alun-Alun Nganjuk",
+    organizer: { name: "Dinas Kesehatan Nganjuk", url: "https://www.instagram.com/dinkes_nganjuk" },
+    byNganjukRunners: true,
+  },
+  {
     id: "adhyaksa",
     title: "ADHYAKSA NIGHT RUN 2026",
     year: "2026",
