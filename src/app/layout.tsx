@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import Analitik from "@/components/Analitik";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { META_MITRA, SITE_DESC, SITE_NAME, SITE_TITLE, SITE_URL, jsonLdSitus, serialisasiJsonLd } from "@/lib/seo";
@@ -72,6 +73,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content" className="flex-grow">{children}</main>
         <Footer />
+        <Analitik />
       </body>
     </html>
   );
