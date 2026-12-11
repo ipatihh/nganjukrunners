@@ -129,6 +129,18 @@ Foto Blogger lama sudah dihapus (Des 2026). Isi slider sekarang:
   Cek di bingkai HP 343×300 dan desktop ±600×450 sebelum menambah foto.
 - Slider pakai `rewind`, bukan `loop` (loop Swiper butuh banyak slide).
 
+### Dokumentasi Kegiatan (`src/data/gallery.ts`)
+- Satu album per event, terbaru di atas. Foto lokal di `public/assets/img/<event>/`
+  (≤1600px, <400 KB). Foto yang sama dengan hero boleh dirujuk dari
+  `assets/img/hero/` — jangan disalin dua kali.
+- Caption per foto menceritakan momennya ("Ayah dan anak masuk finish bersama"),
+  bukan nama event berulang; urutkan mengikuti alur acara (start → rute → finish →
+  podium → hiburan → foto bersama). Album lama masih memakai nama event sebagai caption.
+- Album HKN Colour Run Fest 2026 (15 foto, kategori "Race Management"): dari folder
+  Drive panitia "FOTO HKN" dan galeri fotografer resmi `hkn2026` (folder milik akun
+  pengelola). Folder fotografer berisi ribuan foto peserta; yang dipilih hanya
+  momen (kostum, keluarga, anak, sukacita finish), bukan foto profil satu peserta.
+
 ### Kartu pratinjau link (`src/app/opengraph-image.tsx`)
 - Foto: `hero/hkn-colour-crowd.jpg` (pesta warna). Judul "KOTA ANGIN / BERLARI /
   BERSAMA.", label kecil "KOMUNITAS & RACE MANAGEMENT". **Tanpa logo.**

@@ -14,6 +14,32 @@ export interface GalleryAlbum {
 
 export const galleryAlbums: GalleryAlbum[] = [
   {
+    // Foto dari folder Drive panitia ("FOTO HKN") dan fotografer resmi (galeri hkn2026).
+    // Sebagian dipakai bersama hero beranda (assets/img/hero), sisanya di assets/img/hkn.
+    id: "album-hkn-2026",
+    cover: "/assets/img/hero/hkn-colour-crowd.jpg",
+    title: "HKN COLOUR RUN FEST NGANJUK 2026",
+    category: "Race Management",
+    date: "29 November 2026",
+    images: [
+      { src: "/assets/img/hero/hkn-garis-start.jpg", caption: "Barisan peserta di belakang pita garis start" },
+      { src: "/assets/img/hero/hkn-gate-start.jpg", caption: "Gate start HKN Colour Run Fest di Alun-Alun Nganjuk" },
+      { src: "/assets/img/hkn/start-crowd.jpg", caption: "Ribuan peserta memadati area start" },
+      { src: "/assets/img/hkn/ibu-anak-berlari.jpg", caption: "Lari bersama keluarga di rute 5K" },
+      { src: "/assets/img/hkn/finish-kostum.jpg", caption: "Pelari berkostum menyambut garis finish" },
+      { src: "/assets/img/hkn/finish-kostum-tertawa.jpg", caption: "Tawa lepas di garis finish" },
+      { src: "/assets/img/hkn/finish-sukacita.jpg", caption: "Sukacita finisher di karpet merah" },
+      { src: "/assets/img/hkn/finish-bocah.jpg", caption: "Pelari cilik menuntaskan rute" },
+      { src: "/assets/img/hkn/finish-ayah-anak.jpg", caption: "Ayah dan anak masuk finish bersama" },
+      { src: "/assets/img/hkn/crew-panitia.jpg", caption: "Crew dan relawan yang menjaga jalur lomba" },
+      { src: "/assets/img/hkn/juara-1.jpg", caption: "Penyerahan hadiah Juara 1" },
+      { src: "/assets/img/hero/hkn-colour-crowd.jpg", caption: "Pesta warna seusai lari" },
+      { src: "/assets/img/hero/hkn-pesta-colour.jpg", caption: "Peserta berjoget di tengah bubuk warna" },
+      { src: "/assets/img/hero/hkn-fakedopp-panggung.jpg", caption: "Fakedopp menghibur ribuan peserta" },
+      { src: "/assets/img/hkn/foto-bersama-panggung.jpg", caption: "Foto bersama panitia dan crew di panggung utama" },
+    ],
+  },
+  {
     id: "album-adhyaksa",
     cover: "/assets/img/adhyaksa/pahri1.JPG",
     title: "ADHYAKSA NIGHT RUN 2026",
