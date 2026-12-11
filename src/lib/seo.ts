@@ -23,7 +23,7 @@ export const SITE_URL = "https://www.nganjukrunners.or.id";
 export const SITE_NAME = "Nganjuk Runners";
 export const SITE_TITLE = "Nganjuk Runners - Komunitas Lari & Jadwal Event Lari Nganjuk";
 export const SITE_DESC =
-  "Komunitas lari terbesar di Nganjuk sekaligus pusat info jadwal dan pendaftaran event lari di Kabupaten Nganjuk, Jawa Timur. Lari bareng, seduluran selawase.";
+  "Lari bareng dan event lari di Nganjuk, Jawa Timur.";
 export const NAMA_PENGEMBANG = "PT KEMBAR INOVASI INDONESIA";
 export const URL_PENGEMBANG = "https://kembar.in";
 

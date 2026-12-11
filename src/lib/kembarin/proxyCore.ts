@@ -120,8 +120,9 @@ export function asalCore(): string {
   return new URL(raw).origin;
 }
 
-export function urlCore(path: "register" | "status" | "event", eventCode = ""): string {
+export function urlCore(path: "register" | "status" | "event" | "events", eventCode = ""): string {
   const asal = asalCore();
+  if (path === "events") return `${asal}/api/public/events`;
   if (path === "register") return `${asal}/api/participants/register`;
   if (path === "status") return `${asal}/api/public/orders/status`;
   return `${asal}/api/public/events/${encodeURIComponent(eventCode)}`;

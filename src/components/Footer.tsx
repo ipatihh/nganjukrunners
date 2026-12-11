@@ -70,7 +70,7 @@ export default function Footer() {
             />
           </Link>
           <p className="text-neutral-600 text-sm max-w-sm leading-relaxed">
-            Komunitas lari terbesar di Nganjuk. Mari ciptakan jejak sehat di setiap sudut Kota Angin bersama kami.
+            Komunitas lari dan race management di Nganjuk. Mari ciptakan jejak sehat di setiap sudut Kota Angin bersama kami.
           </p>
         </div>
 

@@ -5,12 +5,14 @@ import FAQSection from "@/components/FAQSection";
 import type { Metadata } from "next";
 import { events } from "@/data/events";
 import { jsonLdEventDibuka, serialisasiJsonLd } from "@/lib/seo";
+import { getFotoHero } from "@/lib/kembarin/fotoHero";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function Home() {
+export default async function Home() {
+  const fotoHero = await getFotoHero();
   const jsonLdEvent = jsonLdEventDibuka(events);
   return (
     <div className="pt-20">
@@ -21,7 +23,7 @@ export default function Home() {
         />
       )}
       {/* Hero Section */}
-      <HeroSlider />
+      <HeroSlider fotoCore={fotoHero} />
 
       {/* Event & Kegiatan — canvas band */}
       <section className="bg-canvas py-24">

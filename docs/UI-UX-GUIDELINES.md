@@ -87,7 +87,7 @@ Use `<Image>` normally (optimized). These are fast and reliable. **Keep source
 files ≤ ~2000px / < 1 MB** — originals from cameras are 5–15 MB and bloat the repo
 and slow the optimizer. Resize before committing (`sips -Z 2000 -s formatOptions 80`).
 
-### b) Blogger (`blogger.googleusercontent.com`) — event posters, hero slides
+### b) Blogger (`blogger.googleusercontent.com`) — event posters
 Blogger serves the **original upload** (often 5000px+, several MB) and the host
 can be **slow** (multi-second). Next's optimizer fetch then **times out and 500s**.
 
@@ -110,6 +110,35 @@ Every remote host must be in `next.config.ts` `images.remotePatterns`. Currently
 `blogger.googleusercontent.com`, `*.googleusercontent.com`, `drive.google.com`,
 `ui-avatars.com`.
 
+### Hero beranda (`HeroSlider.tsx`) — dua sumber foto
+Foto Blogger lama sudah dihapus (Des 2026). Isi slider sekarang:
+- **Foto pilihan lokal** — `src/data/fotoHero.ts` → `public/assets/img/hero/*.jpg`
+  (6 foto HKN Colour Run Fest 2026 dari folder Drive panitia "FOTO HKN": crowd
+  pesta warna, Fakedopp di panggung, gate/garis start). Disimpan di repo, bukan
+  di-hotlink, supaya tidak rusak bila pemilik folder mencabut share-nya.
+- **Foto sorotan dari core KEMBAR.IN** — `src/lib/kembarin/fotoHero.ts` membaca
+  `event_config.gallery_featured_urls` ("Foto sorotan galeri", maks. 2 per event)
+  dari `GET {core}/api/public/events` (revalidate 5 menit). Semua event publik di
+  KEMBAR.IN dianggap event keluarga Nganjuk Runners. Hanya URL lh3 yang diterima,
+  diminta di `=w1400`, dan dirender `unoptimized`.
+- Urutan: 2 foto lokal, 1 sorotan core, berulang. Core gagal = foto lokal saja;
+  keduanya kosong = panel biru polos, bukan foto usang.
+- **Crop:** `object-cover` + `posisi` per foto (`object-position`). Bawaan
+  `50% 22%` (foto potret 9:16 dari core tidak kehilangan wajah); foto lokal 4:3
+  hanya terpotong kiri-kanan (±14% di HP), jadi `posisi` menggeser sumbu X.
+  Cek di bingkai HP 343×300 dan desktop ±600×450 sebelum menambah foto.
+- Slider pakai `rewind`, bukan `loop` (loop Swiper butuh banyak slide).
+
+### Kartu pratinjau link (`src/app/opengraph-image.tsx`)
+- Foto: `hero/hkn-colour-crowd.jpg` (pesta warna). Judul "KOTA ANGIN / BERLARI /
+  BERSAMA.", label kecil "KOMUNITAS & RACE MANAGEMENT". **Tanpa logo.**
+- Semua isi di tengah: WhatsApp memotong thumbnail kecil jadi persegi dari tengah
+  (x ≈ 285–915 dari 1200). Teks yang lebih lebar dari ~600px akan terpotong.
+- Font: satori hanya punya font tipis; Inter Black Italic + Bold di
+  `assets/fonts/` (OFL). satori tidak mengenal `inset` — pakai top/left/width/height.
+- Teks di bawah kartu = `SITE_TITLE` / `SITE_DESC` di `src/lib/seo.ts`
+  ("Lari bareng dan event lari di Nganjuk, Jawa Timur.").
+
 ### `alt` text
 Real descriptions, not `"Photo 1"`. Posters: `` `Poster ${title}` ``. Decorative
 images: `alt=""`.
@@ -123,7 +152,8 @@ images: `alt=""`.
   master logo. Do not re-add a remote `icons:` URL in metadata.
 - Social share card: **`src/app/opengraph-image.tsx`** (generated with `next/og`
   `ImageResponse` at build time). satori rule: every `<div>` with >1 child needs
-  an explicit `display`. Keep it flat and flex.
+  an explicit `display`. Keep it flat and flex. Isi & aturan crop: §4 "Kartu
+  pratinjau link".
 - Header/footer logo: **`public/assets/img/brand/njr-logo.png`** — a horizontal
   lockup cropped from the 1:1 master (`.../s6250/NJR Shape Besar.png`). Displayed
   at `h-9`/`h-10 w-auto`. If you need to regenerate, crop the wordmark+mark band
@@ -178,6 +208,10 @@ images: `alt=""`.
 - Copy is **Indonesian**. Eyebrow labels included (`Rekam Jejak`, `Perjalanan
   Kami`, `Kemitraan`, …). Keep proper nouns and unavoidable terms (e.g. "Friday
   Night Run") as-is. `kembar.in` credit in the footer stays.
+- **Positioning copy (Des 2026):** Nganjuk Runners = "komunitas lari dan race
+  management" di Nganjuk. **Jangan klaim "terbesar"**, dan jangan pakai lagi
+  "Seduluran Selawase" (dinilai sudah tidak relevan). Judul hero: "Kota Angin
+  Berlari Bersama."; nama KEMBAR.IN tidak perlu disebut di copy pengunjung.
 
 ---
 
